@@ -1,0 +1,6 @@
+import {
+  "moonstock/audit",
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
