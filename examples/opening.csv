@@ -1,0 +1,4 @@
+sku,location,quantity,threshold,target
+TEA-01,East,22,8,30
+TEA-01,West,4,8,30
+BOX-01,East,17,10,40

@@ -1,0 +1,8 @@
+id,day,sequence,sku,kind,from,to,quantity
+TR-001,2026-12-30,2,TEA-01,transfer,East,West,12
+SO-001,20261230,3,TEA-01,issue,West,,11
+PO-001,20261230,1,TEA-01,receive,,East,3
+PO-001,20261230,1,TEA-01,receive,,East,3
+CC-001,20261231,1,TEA-01,count,West,,4
+SO-002,20261231,2,BOX-01,issue,East,,100
+PO-002,20270101,1,BOX-01,receive,,East,6
