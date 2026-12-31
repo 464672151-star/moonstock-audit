@@ -1,0 +1,80 @@
+{
+  "as_of": 20261231,
+  "fatal": [],
+  "balances": [
+    {
+      "sku": "BOX-01",
+      "location": "East",
+      "quantity": "17",
+      "threshold": "10",
+      "target": "40",
+      "reorder": "0"
+    },
+    {
+      "sku": "TEA-01",
+      "location": "East",
+      "quantity": "13",
+      "threshold": "8",
+      "target": "30",
+      "reorder": "0"
+    },
+    {
+      "sku": "TEA-01",
+      "location": "West",
+      "quantity": "5",
+      "threshold": "8",
+      "target": "30",
+      "reorder": "25"
+    }
+  ],
+  "events": [
+    {
+      "id": "PO-001",
+      "day": 20261230,
+      "sequence": 1,
+      "status": "applied",
+      "detail": "Receipt"
+    },
+    {
+      "id": "TR-001",
+      "day": 20261230,
+      "sequence": 2,
+      "status": "applied",
+      "detail": "Atomic transfer"
+    },
+    {
+      "id": "SO-001",
+      "day": 20261230,
+      "sequence": 3,
+      "status": "applied",
+      "detail": "Issue"
+    },
+    {
+      "id": "CC-001",
+      "day": 20261231,
+      "sequence": 1,
+      "status": "observed",
+      "detail": "Count recorded; ledger unchanged"
+    },
+    {
+      "id": "SO-002",
+      "day": 20261231,
+      "sequence": 2,
+      "status": "rejected",
+      "detail": "Unknown source, unexpected destination or insufficient stock"
+    }
+  ],
+  "counts": [
+    {
+      "id": "CC-001",
+      "sku": "TEA-01",
+      "location": "West",
+      "expected": "5",
+      "observed": "4",
+      "variance": "-1"
+    }
+  ],
+  "applied": 3,
+  "duplicate_rows": 1,
+  "future_rows": 1
+}
