@@ -22,6 +22,17 @@ node scripts/audit.mjs examples/sample.json
 
 CLI exit codes: 0 = no fatal or rejected events; 1 = report generated but rejected movements require review; 2 = invalid import, opening or other CLI error. The sample intentionally exits 1. Pipe input through stdin using `node scripts/audit.mjs -`. For small JSON inputs, native CLI: `moon run cmd/main --target native -- '{"as_of":20261231,"opening":[],"movements":[]}'`. The MoonBit typed API exposes `audit(Input) -> Report` and `audit_json(String) -> String`.
 
+## CSV from Excel or other inventory tools
+
+Export two UTF-8 CSV files with the exact opening and movement column names shown in the example files, in any order. Values such as SKU 001 and quantities above 2^53 remain strings. Dates accept YYYY-MM-DD or YYYYMMDD; malformed CSV, missing columns and noninteger sequences are rejected instead of guessed. Do not use a spreadsheet to merely reformat already-truncated codes or quantities. The same MoonBit engine validates stock movements.
+
+```sh
+node scripts/csv-audit.mjs examples/opening.csv examples/movements.csv 2026-12-31
+node scripts/test-csv.mjs
+```
+
+The CSV example yields the same report (exit 1, deliberately rejected movement) as the JSON example. This is a strict mapped CSV import, not arbitrary ERP mapping.
+
 ## Data contract
 
 An opening balance represents stock immediately before the earliest included movement. Each SKU/location combination must be explicitly declared once, including zero-stock destinations. Keys are case sensitive. IDs and keys must be nonempty, trimmed, and no longer than 128 characters. Every quantity is a non-negative decimal string, at most 19 digits and within signed Int64 (max 9223372036854775807); no fractional or negative quantities. The target must be at least the threshold.
@@ -57,15 +68,15 @@ All JSON fields shown are required. Unknown keys are ignored by the derived deco
 
 ## Limits
 
-No currency valuation, fractional units, adjustments, opening date inference, barcode integration, automatic supplier orders, concurrency/network service, digital signatures, or ERP import mapping. It does not check source authenticity. Use appropriately mapped data, verify all rejection and variance records, and have responsible staff approve stock adjustments or orders.
+No currency valuation, fractional units, adjustments, opening date inference, barcode integration, automatic supplier orders, concurrency/network service, digital signatures, or arbitrary ERP import mapping. It does not check source authenticity. Use appropriately mapped data, verify all rejection and variance records, and have responsible staff approve stock adjustments or orders.
 
 ## 中文说明
 
-这是用 MoonBit 编写的离线库存流水审计工具。不是财务软件或自动下单系统。导入期初库存和进出库/调拨/盘点流水，按日期、序号、ID确定顺序；重复流水只计一次，冲突 ID 隔离；调拨两端同时更新，超库存或整数溢出均不执行；盘点差异仅提示不自动调账；按期末库存和补货规则形成建议。金额、个人隐私、第三方授权数据均不需要。先运行演示，核对拒绝记录，再将自己有权使用的真实库存导出映射为示例 JSON 格式。
+这是用 MoonBit 编写的离线库存流水审计工具。不是财务软件或自动下单系统。通过示例 JSON 或严格列名的 UTF-8 CSV 导入期初库存和进出库/调拨/盘点流水，按日期、序号、ID确定顺序；重复流水只计一次，冲突 ID 隔离；调拨两端同时更新，超库存或整数溢出均不执行；盘点差异仅提示不自动调账；按期末库存和补货规则形成建议。金额、个人隐私、第三方授权数据均不需要。先运行演示，核对拒绝记录，再将自己有权使用的真实库存导出映射为示例 JSON 或 CSV 格式。
 
 ## License
 
-Apache-2.0. Core MoonBit code and UI are original for this project. The compiled distribution includes MoonBit standard library/compiler output; retain the accompanying notices and source license. The project module namespace is provisional; update it to the verified entrant's namespace before any public registration or submission.
+Apache-2.0. Core MoonBit code and UI are original for this project. The compiled distribution includes MoonBit standard library/compiler output; retain the accompanying notices and source license. The local MoonBit module namespace is moonstock/audit; the source repository is linked in moon.mod. This module has not been registered on a package registry.
 
 For optional DOM smoke tests: `npm ci --ignore-scripts && npm test`. The DOM test uses jsdom with the compiled offline HTML (sample, input invalidation, errors, recovery, safe rendering and report export). Real mobile/browser layout and device testing are still pending.
 
