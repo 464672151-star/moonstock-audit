@@ -1,0 +1,17 @@
+{
+  "as_of": 20261231,
+  "opening": [
+    {"sku":"TEA-01","location":"East","quantity":"22","threshold":"8","target":"30"},
+    {"sku":"TEA-01","location":"West","quantity":"4","threshold":"8","target":"30"},
+    {"sku":"BOX-01","location":"East","quantity":"17","threshold":"10","target":"40"}
+  ],
+  "movements": [
+    {"id":"TR-001","day":20261230,"sequence":2,"sku":"TEA-01","kind":"transfer","from":"East","to":"West","quantity":"12"},
+    {"id":"SO-001","day":20261230,"sequence":3,"sku":"TEA-01","kind":"issue","from":"West","to":"","quantity":"11"},
+    {"id":"PO-001","day":20261230,"sequence":1,"sku":"TEA-01","kind":"receive","from":"","to":"East","quantity":"3"},
+    {"id":"PO-001","day":20261230,"sequence":1,"sku":"TEA-01","kind":"receive","from":"","to":"East","quantity":"3"},
+    {"id":"CC-001","day":20261231,"sequence":1,"sku":"TEA-01","kind":"count","from":"West","to":"","quantity":"4"},
+    {"id":"SO-002","day":20261231,"sequence":2,"sku":"BOX-01","kind":"issue","from":"East","to":"","quantity":"100"},
+    {"id":"PO-002","day":20270101,"sequence":1,"sku":"BOX-01","kind":"receive","from":"","to":"East","quantity":"6"}
+  ]
+}
